@@ -37,39 +37,39 @@ public class Constants
       RevHubOrientationOnRobot.LogoFacingDirection.RIGHT,
       RevHubOrientationOnRobot.UsbFacingDirection.UP
     )));
-    c.leftPodY.set(4.281411240022822);
-    c.rightPodY.set(-5.727590613193659);
-    c.strafePodX.set(-7.172254705221709);
-    c.forwardTicksToInches.set(0.0019507541839960034);
-    c.strafeTicksToInches.set(0.0057235017575979616);
-    c.turnTicksToRadians.set(0.004226655916638408);
+    c.leftPodY.set(4.5); //4.528439951918962
+    c.rightPodY.set(-4.5); //-5.691780560256777
+    c.strafePodX.set(-6.75); //-8.269929801388058
+    c.forwardTicksToInches.set(0.0020440393225820614);
+    c.strafeTicksToInches.set(0.0020220743112309377);
+    c.turnTicksToRadians.set(0.005763893668273776);
     c.leftEncoderDirection.set(Encoder.FORWARD);
     c.rightEncoderDirection.set(Encoder.FORWARD);
     c.strafeEncoderDirection.set(Encoder.FORWARD);
   });
   public static ForesightConfig foresightConfig = new ForesightConfig(
     c -> {
-      Controller primaryTranslationalForward = Controller.proportional(0.23860269541719253);
-      Controller secondaryTranslationalForward = Controller.proportional(0.08815732037521032);
-      Controller primaryTranslationalLateral = Controller.proportional(1.306053513742182);
-      Controller secondaryTranslationalLateral = Controller.proportional(0.4825518749351162);
+      Controller primaryTranslationalForward = Controller.proportional(0.21129165984028334);
+      Controller secondaryTranslationalForward = Controller.proportional(0.07806662249385324);
+      Controller primaryTranslationalLateral = Controller.proportional(0.7697465458939301);
+      Controller secondaryTranslationalLateral = Controller.proportional(0.2844007807012945);
       
       c.forwardTranslational.set(Controller.piecewise(secondaryTranslationalForward).put(2.5, primaryTranslationalForward));
       c.strafeTranslational.set(Controller.piecewise(secondaryTranslationalLateral).put(2.5, primaryTranslationalLateral));
       
-      c.coast.set(Controller.proportionalFeedforward(0.019514476218076532));
-      c.brake.set(Controller.proportionalFeedforward(0.01658730478536505));
+      c.coast.set(Controller.proportionalFeedforward(0.016722468594327296));
+      c.brake.set(Controller.proportionalFeedforward(0.014214098305178202));
       
-      c.headingFeedback.set(Controller.proportional(2.5492294717655244));
-      c.headingBrakeCoefficients.set(Vector2D.cartesian(0.06263327453026173, -3.95954430337479E-4));
+      c.headingFeedback.set(Controller.proportional(0.8986453212423928));
+      c.headingBrakeCoefficients.set(Vector2D.cartesian(0.055864743080554884, 5.274409290412777E-4));
       
-      c.linearBrakeCoefficients.set(Matrix.diag(0.07032279906107308, 0.05483047944161932));
-      c.quadraticBrakeCoefficients.set(Matrix.diag(0.0011161586971696628, 2.9694860028321393E-4));
+      c.linearBrakeCoefficients.set(Matrix.diag(0.06139311700313586, 0.05844378155813646));
+      c.quadraticBrakeCoefficients.set(Matrix.diag(0.001078450103764946, 0.0010854465479921847));
       
-      c.maxAchievableForwardVelocity.set(53.49017497440474);
-      c.maxAchievableStrafeVelocity.set(117.02521039602331);
-      c.naturalForwardDeceleration.set(38.159629208000695);
-      c.naturalStrafeDeceleration.set(124.00898481531615);
+      c.maxAchievableForwardVelocity.set(62.305097773936566);
+      c.maxAchievableStrafeVelocity.set(49.010055990333136);
+      c.naturalForwardDeceleration.set(35.57567673161984);
+      c.naturalStrafeDeceleration.set(53.086077148915464);
     }
   );
   
