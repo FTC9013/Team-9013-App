@@ -13,14 +13,17 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.groups.Groups.deadline;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
-@Autonomous(name = "Blue Biohuzz auto v2 pose1", group = "Autonomous")
+@Autonomous(name = "Biohuzz auto v3 pose1", group = "Autonomous")
 public class BioHuzzAutonomous extends LinearOpMode
 {
   
   private Follower follower;
+  private BiohuzzStarterBotLauncher launcher;
   
   private final PoseFactory poseFactory = PoseFactory.degrees();
   
@@ -33,8 +36,13 @@ public class BioHuzzAutonomous extends LinearOpMode
   // Autonomous routine
   public Command autoRoutine()
   {
+    // Define commands
+    Command launch = Command.build()
+      .setStart(() -> launcher.startLaunching())
+      .setExecute(() -> launcher.feedLauncher())
+      .setEnd(endCondition -> launcher.shutdown());
     return sequential(
-      follow(follower, moveToLaunch()),
+      deadline(waitMs(8000), launch),
       follow(follower, strafeToFlower()),
       follow(follower, curveToEnd())
     );
@@ -43,6 +51,7 @@ public class BioHuzzAutonomous extends LinearOpMode
   @Override
   public void runOpMode()
   {
+    launcher = new BiohuzzStarterBotLauncher(hardwareMap);
     Scheduler.reset();
     follower = Constants.create(hardwareMap);
     follower.setPose(start);
@@ -77,7 +86,7 @@ public class BioHuzzAutonomous extends LinearOpMode
   
   public Path strafeToFlower()
   {
-    return Paths.line(moveToLaunch, strafeToFlower).constant(strafeToFlower);
+    return Paths.line(start, strafeToFlower).constant(strafeToFlower);
   }
   
   public Path curveToEnd()
