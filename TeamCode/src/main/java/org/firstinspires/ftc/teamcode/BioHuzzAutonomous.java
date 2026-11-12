@@ -18,7 +18,7 @@ import static com.pedropathing.ivy.groups.Groups.deadline;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
-@Autonomous(name = "Biohuzz auto v3 pose1", group = "Autonomous")
+@Autonomous(name = "1 Biohuzz auto v3", group = "Autonomous")
 public class BioHuzzAutonomous extends LinearOpMode
 {
   

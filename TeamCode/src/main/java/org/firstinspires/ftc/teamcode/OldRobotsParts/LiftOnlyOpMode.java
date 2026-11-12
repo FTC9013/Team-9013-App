@@ -1,8 +1,10 @@
 package org.firstinspires.ftc.teamcode.OldRobotsParts;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+@Disabled
 @TeleOp(name = "Lift only", group = "Linear Opmode")
 public class LiftOnlyOpMode extends LinearOpMode
 {

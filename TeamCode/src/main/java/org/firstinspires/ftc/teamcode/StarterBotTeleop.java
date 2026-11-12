@@ -47,7 +47,7 @@ import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
  * we will also need to adjust the "PIDF" coefficients with some that are a better fit for our application.
  */
 
-@TeleOp(name = "Mec BioBuzz StarterBot Teleop", group = "StarterBot")
+@TeleOp(name = "BioBuzz Teleop", group = "StarterBot")
 //@Disabled
 public class StarterBotTeleop extends OpMode
 {
@@ -76,7 +76,8 @@ public class StarterBotTeleop extends OpMode
    */
   public final int LAUNCHER_TARGET_VELOCITY = 1250; //2678 RPM
   public final int LAUNCHER_MIN_VELOCITY = 1200; //2571 RPM
-  
+  public final int FLOWER_TARGET_VELOCITY = 890;
+  public final int FLOWER_MIN_VELOCITY = 840;
   
   /*
    * These four variables store the power we need to apply to the motors. In other cases, we may
@@ -291,6 +292,9 @@ public class StarterBotTeleop extends OpMode
     if (gamepad2.right_bumper)
     {
       launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
+    } else if (gamepad2.dpad_down)
+    {
+      launcher.setVelocity(FLOWER_TARGET_VELOCITY);
     } else
     {
       launcher.setVelocity(0);
@@ -303,7 +307,7 @@ public class StarterBotTeleop extends OpMode
      * add some power to the intake power. This can sometimes help dislodge stuck elements from
      * inside the hopper.
      */
-    if (gamepad2.right_bumper && launcher.getVelocity() > LAUNCHER_MIN_VELOCITY)
+    if ((gamepad2.right_bumper && launcher.getVelocity() > LAUNCHER_MIN_VELOCITY) || (gamepad2.dpad_down && launcher.getVelocity() > FLOWER_MIN_VELOCITY))
     {
       windmillServo.setPower(1);
       intakePower += 0.5;
