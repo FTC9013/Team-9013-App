@@ -90,8 +90,7 @@ public class StarterBotTeleop extends OpMode
   
   // Create a variable to set to the intake.
   double intakePower;
-  //
-  int controlOverride;
+  
   /*
    * Code to run ONCE when the driver hits INIT
    */
@@ -193,20 +192,6 @@ public class StarterBotTeleop extends OpMode
   public void loop()
   {
     /*
-    Fallback for if a controller stops working
-    */
-    if (gamepad2.dpad_up) {
-      controlOverride = 1
-      if (controlOverride == 1) {
-        controlOverride = 0
-      }
-    } else if (gamepad1.dpad_up) {
-      controlOverride = 2
-      if (controlOverride == 2) {
-        controlOverride = 0
-      }
-    }
-    /*
      * Here we call a function called mecanumDrive. The mecanumDrive function takes the input from
      * the joysticks, and applies power to the drive motors to move the robot as requested
      * by the driver. Moving the left joystick forwards/back moves all motors forwards/back,
@@ -216,11 +201,7 @@ public class StarterBotTeleop extends OpMode
      * Note, moving the joystick forward on most gamepads results in a negative signal, so
      * we invert it before passing it to the function.
      */
-    if (controlOverride == 1) {
-      mecanumDrive(-gamepad2.left_stick_y, gamepad2.left_stick_x, gamepad2.right_stick_x);
-    } else {
-      mecanumDrive(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
-    }
+    mecanumDrive(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
     
     /*
      * Set the intake power variable to equal the right trigger, minus the left trigger.
@@ -234,12 +215,7 @@ public class StarterBotTeleop extends OpMode
      * allow us to avoid setting the same motors/servos power more than once per loop. That can
      * create erratic behavior.
      */
-    if (controlOverride != 2) {
-      intakePower = gamepad2.right_trigger - gamepad2.left_trigger;
-    } else {
-      intakePower = gamepad1.right_trigger - gamepad1.left_trigger;
-    }
- 
+    intakePower = gamepad2.right_trigger - gamepad2.left_trigger;
     
     launch();
     
@@ -255,15 +231,9 @@ public class StarterBotTeleop extends OpMode
     leftIntakeServo.setPower(intakePower);
     rightIntakeServo.setPower(intakePower);
     // powers the windmill to go backwards when you don't want to launch
-    if (controlOverride == 2) {
-      if (intakePower < 0 && !gamepad1.right_bumper) {
-        windmillServo.setPower(-1);
-      }
-    } else {
-      if (intakePower < 0 && !gamepad2.right_bumper)
-      {
-        windmillServo.setPower(-1);
-      }
+    if (intakePower < 0 && !gamepad2.right_bumper)
+    {
+      windmillServo.setPower(-1);
     }
     /*
      * Show motor powers on the Driver Station via telemetry.
@@ -318,24 +288,13 @@ public class StarterBotTeleop extends OpMode
      * holding down the right gamepad. If they are, then we want to start spinning up the launcher.
      * Otherwise, we start spinning the launcher down.
      */
-    if (controlOverride != 2) {
-      if (gamepad2.right_bumper)
-      {
-        launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
-      } else
-      {
-        launcher.setVelocity(0);
-      }
-    } else {
-      if (gamepad1.right_bumper)
-      {
-        launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
-      } else
-      {
-        launcher.setVelocity(0);
-      }
+    if (gamepad2.right_bumper)
+    {
+      launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
+    } else
+    {
+      launcher.setVelocity(0);
     }
-    
     
     /*
      * Here we ask if the driver is currently pressing the right bumper, AND the launcher is
@@ -344,24 +303,13 @@ public class StarterBotTeleop extends OpMode
      * add some power to the intake power. This can sometimes help dislodge stuck elements from
      * inside the hopper.
      */
-    if (controlOverride != 2) {
-      if (gamepad2.right_bumper && launcher.getVelocity() > LAUNCHER_MIN_VELOCITY)
-      {
-        windmillServo.setPower(1);
-        intakePower += 0.5;
-      } else
-      {
-        windmillServo.setPower(0);
-      }
-    } else {
-      if (gamepad1.right_bumper && launcher.getVelocity() > LAUNCHER_MIN_VELOCITY)
-      {
-        windmillServo.setPower(1);
-        intakePower += 0.5;
-      } else
-      {
-        windmillServo.setPower(0);
-      }
+    if (gamepad2.right_bumper && launcher.getVelocity() > LAUNCHER_MIN_VELOCITY)
+    {
+      windmillServo.setPower(1);
+      intakePower += 0.5;
+    } else
+    {
+      windmillServo.setPower(0);
     }
   }
 }
