@@ -28,6 +28,7 @@ import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
@@ -170,6 +171,38 @@ public class StarterBotTeleop extends OpMode
     telemetry.addData("Status", "Initialized");
   }
   
+  public boolean checkGamepad1connection()
+  {
+    return gamepad1.type() != Gamepad.Type.UNKNOWN;
+  }
+  
+  public boolean checkGamepad2connection()
+  {
+    return gamepad2.type() != Gamepad.Type.UNKNOWN;
+  }
+  
+  public Gamepad driverController()
+  {
+    if (checkGamepad1connection())
+    {
+      return gamepad1;
+    } else
+    {
+      return gamepad2;
+    }
+  }
+  
+  public Gamepad manipulatorController()
+  {
+    if (checkGamepad2connection())
+    {
+      return gamepad2;
+    } else
+    {
+      return gamepad1;
+    }
+  }
+  
   /*
    * Code to run REPEATEDLY after the driver hits INIT, but before they hit START
    */
@@ -202,7 +235,7 @@ public class StarterBotTeleop extends OpMode
      * Note, moving the joystick forward on most gamepads results in a negative signal, so
      * we invert it before passing it to the function.
      */
-    mecanumDrive(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
+    mecanumDrive(-driverController().left_stick_y, driverController().left_stick_x, driverController().right_stick_x);
     
     /*
      * Set the intake power variable to equal the right trigger, minus the left trigger.
@@ -216,7 +249,7 @@ public class StarterBotTeleop extends OpMode
      * allow us to avoid setting the same motors/servos power more than once per loop. That can
      * create erratic behavior.
      */
-    intakePower = gamepad2.right_trigger - gamepad2.left_trigger;
+    intakePower = manipulatorController().right_trigger - manipulatorController().left_trigger;
     
     launch();
     
@@ -232,7 +265,7 @@ public class StarterBotTeleop extends OpMode
     leftIntakeServo.setPower(intakePower);
     rightIntakeServo.setPower(intakePower);
     // powers the windmill to go backwards when you don't want to launch
-    if (intakePower < 0 && !gamepad2.right_bumper)
+    if (intakePower < 0 && !manipulatorController().right_bumper)
     {
       windmillServo.setPower(-1);
     }
@@ -240,7 +273,7 @@ public class StarterBotTeleop extends OpMode
      * Show motor powers on the Driver Station via telemetry.
      */
     telemetry.addData("Motors", "left (%.2f), right (%.2f)", leftFrontPower, rightFrontPower);
-    telemetry.addData("Triggers", "left (%.2f, right (%.2f)", gamepad2.left_trigger, gamepad2.right_trigger);
+    telemetry.addData("Triggers", "left (%.2f, right (%.2f)", manipulatorController().left_trigger, manipulatorController().right_trigger);
   }
   
   /*
@@ -289,10 +322,10 @@ public class StarterBotTeleop extends OpMode
      * holding down the right gamepad. If they are, then we want to start spinning up the launcher.
      * Otherwise, we start spinning the launcher down.
      */
-    if (gamepad2.right_bumper)
+    if (manipulatorController().right_bumper)
     {
       launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
-    } else if (gamepad2.dpad_down)
+    } else if (manipulatorController().dpad_down)
     {
       launcher.setVelocity(FLOWER_TARGET_VELOCITY);
     } else
@@ -307,7 +340,7 @@ public class StarterBotTeleop extends OpMode
      * add some power to the intake power. This can sometimes help dislodge stuck elements from
      * inside the hopper.
      */
-    if ((gamepad2.right_bumper && launcher.getVelocity() > LAUNCHER_MIN_VELOCITY) || (gamepad2.dpad_down && launcher.getVelocity() > FLOWER_MIN_VELOCITY))
+    if ((manipulatorController().right_bumper && launcher.getVelocity() > LAUNCHER_MIN_VELOCITY) || (manipulatorController().dpad_down && launcher.getVelocity() > FLOWER_MIN_VELOCITY))
     {
       windmillServo.setPower(1);
       intakePower += 0.5;
