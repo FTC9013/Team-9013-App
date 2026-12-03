@@ -60,9 +60,9 @@ public class StarterBotTeleop extends OpMode
   private DcMotor rightBackDrive = null;
   private DcMotorEx launcher = null;
   private DcMotor intake = null;
-  private CRServo leftIntakeServo = null;
-  private CRServo rightIntakeServo = null;
+  
   private CRServo windmillServo = null;
+  private FlowerExtractor flowerExtractor = null;
   
   
   /*
@@ -112,8 +112,7 @@ public class StarterBotTeleop extends OpMode
     intake = hardwareMap.get(DcMotor.class, "intake");
     launcher = hardwareMap.get(DcMotorEx.class, "launcher");
     windmillServo = hardwareMap.get(CRServo.class, "windmillServo");
-    leftIntakeServo = hardwareMap.get(CRServo.class, "leftIntakeServo");
-    rightIntakeServo = hardwareMap.get(CRServo.class, "rightIntakeServo");
+    flowerExtractor = new FlowerExtractor(hardwareMap, telemetry);
     
     /*
      * To drive forward, most robots need the motor on one side to be reversed,
@@ -154,16 +153,10 @@ public class StarterBotTeleop extends OpMode
     /*
      * set Feeders to an initial value to initialize the servo controller
      */
-    leftIntakeServo.setPower(0);
-    rightIntakeServo.setPower(0);
     windmillServo.setPower(0);
-    
-    /*
-     * Much like our drivetrain motors, we set the right intake servo to reverse so that both
-     * servos work to pull elements into the intake.
-     */
-    rightIntakeServo.setDirection(DcMotorSimple.Direction.REVERSE);
     windmillServo.setDirection(DcMotorSimple.Direction.REVERSE);
+    
+    
     
     /*
      * Tell the driver that initialization is complete.
@@ -236,7 +229,14 @@ public class StarterBotTeleop extends OpMode
      * we invert it before passing it to the function.
      */
     mecanumDrive(-driverController().left_stick_y, driverController().left_stick_x, driverController().right_stick_x);
-    
+    if (manipulatorController().dpadUpWasPressed())
+    {
+      flowerExtractor.extractUp();
+    }
+    if (manipulatorController().dpadDownWasPressed())
+    {
+      flowerExtractor.extractDown();
+    }
     /*
      * Set the intake power variable to equal the right trigger, minus the left trigger.
      * Each trigger outputs a signal from 0-1, with 0 as fully released, and 1 fully depressed.
@@ -262,8 +262,7 @@ public class StarterBotTeleop extends OpMode
      */
     
     intake.setPower(intakePower);
-    leftIntakeServo.setPower(intakePower);
-    rightIntakeServo.setPower(intakePower);
+    
     // powers the windmill to go backwards when you don't want to launch
     if (intakePower < 0 && !manipulatorController().right_bumper)
     {
