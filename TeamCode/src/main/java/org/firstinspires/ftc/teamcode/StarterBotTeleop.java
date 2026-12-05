@@ -125,7 +125,7 @@ public class StarterBotTeleop extends OpMode
     rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
     leftBackDrive.setDirection(DcMotor.Direction.REVERSE);
     rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
-    launcher.setDirection(DcMotor.Direction.REVERSE);
+    //launcher.setDirection(DcMotor.Direction.REVERSE);
     
     /*
      * Setting zeroPowerBehavior to BRAKE enables a "brake mode". This causes the motor to
@@ -324,9 +324,7 @@ public class StarterBotTeleop extends OpMode
     if (manipulatorController().right_bumper)
     {
       launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
-    } else if (manipulatorController().dpad_down)
-    {
-      launcher.setVelocity(FLOWER_TARGET_VELOCITY);
+      
     } else
     {
       launcher.setVelocity(0);
