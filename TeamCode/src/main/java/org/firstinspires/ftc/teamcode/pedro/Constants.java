@@ -9,12 +9,16 @@ import com.pedropathing.math.Vector2D;
 import com.pedropathing.revhub.drivetrains.Mecanum;
 import com.pedropathing.revhub.drivetrains.MecanumConfig;
 import com.pedropathing.revhub.localizers.Encoder;
+import com.pedropathing.revhub.localizers.PinpointConfig;
+import com.pedropathing.revhub.localizers.PinpointLocalizer;
 import com.pedropathing.revhub.localizers.RevHubIMU;
 import com.pedropathing.revhub.localizers.ThreeWheelIMUConfig;
-import com.pedropathing.revhub.localizers.ThreeWheelIMULocalizer;
+import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
 public class Constants
 {
@@ -28,7 +32,17 @@ public class Constants
     c.backLeftDirection.set(DcMotorSimple.Direction.REVERSE);
     c.backRightDirection.set(DcMotorSimple.Direction.FORWARD);
   });
-  public static ThreeWheelIMUConfig localizerConfig = new ThreeWheelIMUConfig(c -> {
+  public static PinpointConfig localizerConfig = new PinpointConfig(c -> {
+    c.name.set("pinpoint");
+    c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
+    c.xPodOffset.set(-4.375);
+    c.yPodOffset.set(-6.625);
+    c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
+    c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
+    c.globalDistanceUnit.set(DistanceUnit.INCH);
+    c.offsetUnits.set(DistanceUnit.INCH);
+  });
+  public static ThreeWheelIMUConfig threeWheelIMUConfig = new ThreeWheelIMUConfig(c -> {
     c.leftEncoderName.set("leftRear");
     c.rightEncoderName.set("rightFront");
     c.strafeEncoderName.set("rightRear");
@@ -76,7 +90,7 @@ public class Constants
   public static Follower create(HardwareMap h)
   {
     return new Follower(
-      new ThreeWheelIMULocalizer(h, localizerConfig),
+      new PinpointLocalizer(h, localizerConfig),
       new Mecanum(h, drivetrainConfig),
       new Foresight(foresightConfig)
     );

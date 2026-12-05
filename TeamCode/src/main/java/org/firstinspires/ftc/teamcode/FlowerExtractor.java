@@ -39,4 +39,8 @@ public class FlowerExtractor
     return extractor.getPosition() == 1;
   }
   
+  public void emptyFlower()
+  {
+    extractor.setPosition(-0.9);
+  }
 }

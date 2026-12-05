@@ -237,6 +237,10 @@ public class StarterBotTeleop extends OpMode
     {
       flowerExtractor.extractDown();
     }
+    if (manipulatorController().dpadRightWasPressed())
+    {
+      flowerExtractor.emptyFlower();
+    }
     /*
      * Set the intake power variable to equal the right trigger, minus the left trigger.
      * Each trigger outputs a signal from 0-1, with 0 as fully released, and 1 fully depressed.
