@@ -69,8 +69,6 @@ public class BiohuzzStarterBotLauncher
     windmillServo = hardwareMap.get(CRServo.class, "windmillServo");
     
     
-    launcher.setDirection(DcMotor.Direction.REVERSE);
-    
     
     /*
      * Here we set our launcher to the RUN_USING_ENCODER runmode.

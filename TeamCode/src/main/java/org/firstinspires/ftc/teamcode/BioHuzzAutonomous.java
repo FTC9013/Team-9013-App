@@ -25,13 +25,16 @@ public class BioHuzzAutonomous extends LinearOpMode
   private Follower follower;
   private BiohuzzStarterBotLauncher launcher;
   
+  private FlowerExtractor extractor;
+  private BioBuzzIntaker intaker;
+  
   private final PoseFactory poseFactory = PoseFactory.degrees();
   
-  private final Pose start = poseFactory.of(56, 8, -90);
-  private final Pose moveToLaunch = poseFactory.of(56, 36, -90);
-  private final Pose strafeToFlower = poseFactory.of(11.92, 33.8451, -90);
-  private final Pose curveToEnd = poseFactory.of(16.822, 94.5828, -90);
-  private final Pose curveToEndControl1 = poseFactory.of(37.8248, 72.1669, 0);
+  private final Pose start = poseFactory.of(56, 8, 90);
+  private final Pose path1 = poseFactory.of(12.634, 46.3746, 180);
+  private final Pose path1Control1 = poseFactory.of(41.687, 49.6514, 0);
+  private final Pose point2 = poseFactory.of(10.5072, 89.0908, 180);
+  private final Pose point2Control1 = poseFactory.of(44.1281, 67.2053, 0);
   
   // Autonomous routine
   public Command autoRoutine()
@@ -41,9 +44,11 @@ public class BioHuzzAutonomous extends LinearOpMode
       .setStart(() -> launcher.startLaunching())
       .setExecute(() -> launcher.feedLauncher())
       .setEnd(endCondition -> launcher.shutdown());
+    Command startIntake = Command.build().setStart(() -> intaker.intake());
     return sequential(
       deadline(waitMs(8000), launch),
       follow(follower, strafeToFlower()),
+      deadline(startIntake),
       follow(follower, curveToEnd())
     );
   }
@@ -52,6 +57,8 @@ public class BioHuzzAutonomous extends LinearOpMode
   public void runOpMode()
   {
     launcher = new BiohuzzStarterBotLauncher(hardwareMap);
+    intaker = new BioBuzzIntaker(hardwareMap, telemetry);
+    extractor = new FlowerExtractor(hardwareMap, telemetry);
     Scheduler.reset();
     follower = Constants.create(hardwareMap);
     follower.setPose(start);
@@ -79,18 +86,18 @@ public class BioHuzzAutonomous extends LinearOpMode
     }
   }
   
-  public Path moveToLaunch()
+  /*public Path moveToLaunch()
   {
     return Paths.line(start, moveToLaunch).linear(start, moveToLaunch);
-  }
+  }*/
   
   public Path strafeToFlower()
   {
-    return Paths.line(start, strafeToFlower).constant(strafeToFlower);
+    return Paths.curve(start, path1Control1, path1).linear(start, path1);
   }
   
   public Path curveToEnd()
   {
-    return Paths.curve(strafeToFlower, curveToEndControl1, curveToEnd).constant(curveToEnd);
+    return Paths.curve(path1, point2Control1, point2).constant(point2);
   }
 }
