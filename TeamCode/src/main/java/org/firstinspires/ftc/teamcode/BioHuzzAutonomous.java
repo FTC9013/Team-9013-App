@@ -15,10 +15,11 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.deadline;
+import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
-@Autonomous(name = "1 Biohuzz auto v3", group = "Autonomous")
+@Autonomous(name = "BiohuzzFlower", group = "Autonomous")
 public class BioHuzzAutonomous extends LinearOpMode
 {
   
@@ -30,11 +31,11 @@ public class BioHuzzAutonomous extends LinearOpMode
   
   private final PoseFactory poseFactory = PoseFactory.degrees();
   
-  private final Pose start = poseFactory.of(56, 8, 90);
+  private final Pose start = poseFactory.of(56, 8, 270);
   private final Pose path1 = poseFactory.of(12.634, 46.3746, 180);
   private final Pose path1Control1 = poseFactory.of(41.687, 49.6514, 0);
-  private final Pose point2 = poseFactory.of(10.5072, 89.0908, 180);
-  private final Pose point2Control1 = poseFactory.of(44.1281, 67.2053, 0);
+  private final Pose shooting2 = poseFactory.of(10.5072, 89.0908, 180);
+  private final Pose shooting2Control1 = poseFactory.of(60.27, 131.9, 0);
   
   // Autonomous routine
   public Command autoRoutine()
@@ -45,11 +46,16 @@ public class BioHuzzAutonomous extends LinearOpMode
       .setExecute(() -> launcher.feedLauncher())
       .setEnd(endCondition -> launcher.shutdown());
     Command startIntake = Command.build().setStart(() -> intaker.intake());
+    Command stopIntake = Command.build().setStart(() -> intaker.stopIntake());
+    Command lowerBar = Command.build().setStart(() -> extractor.extractDown());
+    Command raiseBar = Command.build().setStart(() -> extractor.extractUp());
+    Command tiltBar = Command.build().setStart(() -> extractor.emptyFlower());
     return sequential(
-      deadline(waitMs(8000), launch),
-      follow(follower, strafeToFlower()),
-      deadline(startIntake),
-      follow(follower, curveToEnd())
+      deadline(waitMs(5000), launch),
+      parallel(follow(follower, strafeToFlower()), lowerBar, startIntake),
+      tiltBar,
+      waitMs(4000),
+      parallel(follow(follower, curveToEnd()), stopIntake, raiseBar)
     );
   }
   
@@ -98,6 +104,6 @@ public class BioHuzzAutonomous extends LinearOpMode
   
   public Path curveToEnd()
   {
-    return Paths.curve(path1, point2Control1, point2).constant(point2);
+    return Paths.curve(path1, shooting2Control1, shooting2).constant(shooting2);
   }
 }

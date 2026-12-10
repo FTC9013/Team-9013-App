@@ -26,12 +26,12 @@ public class FlowerExtractor
   
   public void extractDown()
   {
-    extractor.setPosition(-1);
+    extractor.setPosition(-0.9);
   }
   
   public boolean isItDown()
   {
-    return extractor.getPosition() == -1;
+    return extractor.getPosition() == -0.9;
   }
   
   public boolean isItUp()
@@ -41,6 +41,6 @@ public class FlowerExtractor
   
   public void emptyFlower()
   {
-    extractor.setPosition(-0.9);
+    extractor.setPosition(-0.7);
   }
 }

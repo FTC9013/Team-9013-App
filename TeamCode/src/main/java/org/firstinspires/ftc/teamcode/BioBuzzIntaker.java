@@ -14,7 +14,7 @@ public class BioBuzzIntaker
   public BioBuzzIntaker(HardwareMap hardwareMap, Telemetry theTelemetry)
   {
     telemetry = theTelemetry;
-    intaker = hardwareMap.get(DcMotorEx.class, "Intake");
+    intaker = hardwareMap.get(DcMotorEx.class, "intake");
     
     
   }
@@ -34,9 +34,5 @@ public class BioBuzzIntaker
     intaker.setPower(0);
   }
   
-  public boolean stopIntake()
-  {
-    intaker.setPower(0);
-  }
   
 }
