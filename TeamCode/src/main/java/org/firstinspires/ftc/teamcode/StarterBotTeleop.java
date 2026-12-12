@@ -254,7 +254,7 @@ public class StarterBotTeleop extends OpMode
      * create erratic behavior.
      */
     intakePower = manipulatorController().right_trigger - manipulatorController().left_trigger;
-    
+    telemetry.addData("Intake Power:", intakePower);
     launch();
     
     /*

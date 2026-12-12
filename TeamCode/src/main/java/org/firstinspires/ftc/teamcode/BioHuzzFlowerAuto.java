@@ -5,6 +5,7 @@ import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
+import com.pedropathing.ivy.groups.Groups;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -13,14 +14,16 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.deadline;
 import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
+
 @Autonomous(name = "BiohuzzFlower", group = "Autonomous")
-public class BioHuzzAutonomous extends LinearOpMode
+public class BioHuzzFlowerAuto extends LinearOpMode
 {
   
   private Follower follower;
@@ -32,10 +35,32 @@ public class BioHuzzAutonomous extends LinearOpMode
   private final PoseFactory poseFactory = PoseFactory.degrees();
   
   private final Pose start = poseFactory.of(56, 8, 270);
-  private final Pose path1 = poseFactory.of(12.634, 46.3746, 180);
-  private final Pose path1Control1 = poseFactory.of(41.687, 49.6514, 0);
-  private final Pose shooting2 = poseFactory.of(10.5072, 89.0908, 180);
-  private final Pose shooting2Control1 = poseFactory.of(60.27, 131.9, 0);
+  private final Pose gotoFlower = poseFactory.of(14.3649, 46.37, 180);
+  private final Pose gotoFlowerControl1 = poseFactory.of(41.687, 49.6514, 0);
+  private final Pose back = poseFactory.of(16.8449, 47.147, 180);
+  private final Pose forth = poseFactory.of(14.2292, 47.0376, 180);
+  private final Pose shooting2 = poseFactory.of(10.51, 89.09, 180);
+  private final Pose shooting2Control1 = poseFactory.of(12.3392, 77.9519, 0);
+  
+  public Path gotoFlower()
+  {
+    return Paths.curve(start, gotoFlowerControl1, gotoFlower).linear(start, gotoFlower);
+  }
+  
+  public Path back()
+  {
+    return Paths.line(gotoFlower, back).constant(back);
+  }
+  
+  public Path forth()
+  {
+    return Paths.line(back, forth).constant(forth);
+  }
+  
+  public Path shooting2()
+  {
+    return Paths.curve(forth, shooting2Control1, shooting2).constant(shooting2);
+  }
   
   // Autonomous routine
   public Command autoRoutine()
@@ -45,17 +70,19 @@ public class BioHuzzAutonomous extends LinearOpMode
       .setStart(() -> launcher.startLaunching())
       .setExecute(() -> launcher.feedLauncher())
       .setEnd(endCondition -> launcher.shutdown());
-    Command startIntake = Command.build().setStart(() -> intaker.intake());
-    Command stopIntake = Command.build().setStart(() -> intaker.stopIntake());
-    Command lowerBar = Command.build().setStart(() -> extractor.extractDown());
-    Command raiseBar = Command.build().setStart(() -> extractor.extractUp());
-    Command tiltBar = Command.build().setStart(() -> extractor.emptyFlower());
+    Command startIntake = instant(() -> intaker.intake());
+    Command stopIntake = instant(() -> intaker.stopIntake());
+    Command lowerBar = instant(() -> extractor.extractDown());
+    Command raiseBar = instant(() -> extractor.extractUp());
+    Command tiltBar = instant(() -> extractor.emptyFlower());
+    
     return sequential(
       deadline(waitMs(5000), launch),
-      parallel(follow(follower, strafeToFlower()), lowerBar, startIntake),
+      parallel(follow(follower, gotoFlower()), lowerBar, startIntake),
       tiltBar,
-      waitMs(4000),
-      parallel(follow(follower, curveToEnd()), stopIntake, raiseBar)
+      deadline(waitMs(4000), Groups.loop(sequential(follow(follower, back()),
+        follow(follower, forth())))),
+      parallel(follow(follower, shooting2()), stopIntake, raiseBar)
     );
   }
   
@@ -97,13 +124,5 @@ public class BioHuzzAutonomous extends LinearOpMode
     return Paths.line(start, moveToLaunch).linear(start, moveToLaunch);
   }*/
   
-  public Path strafeToFlower()
-  {
-    return Paths.curve(start, path1Control1, path1).linear(start, path1);
-  }
   
-  public Path curveToEnd()
-  {
-    return Paths.curve(path1, shooting2Control1, shooting2).constant(shooting2);
-  }
 }
