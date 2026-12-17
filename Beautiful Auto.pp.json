@@ -1,13 +1,50 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-15T22:20:13.678Z",
+  "timestamp": "2026-12-17T23:37:57.188Z",
   "startPoint": {
-    "x": 56,
-    "y": 8,
+    "x": 55.585004421774414,
+    "y": 9.244968201469455,
     "locked": false,
     "headingDeg": 90
   },
   "lines": [
+    {
+      "kind": "atomic",
+      "id": "line-mxs1dr37-7kpwbc",
+      "endPoint": {
+        "x": 59.63617328424918,
+        "y": 9
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "reverse": true,
+        "degrees": 270,
+        "startDeg": 0,
+        "endDeg": 0,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 1,
+              "interpolationType": "linear",
+              "reversed": false,
+              "parameters": {
+                "startDeg": 0,
+                "endDeg": 0
+              }
+            }
+          ]
+        }
+      },
+      "color": "#edc948",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "name": "Go to center launch"
+    },
     {
       "id": "line-mxf8v56s-2zlelr",
       "color": "#ffc516",
@@ -19,7 +56,7 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 14.364867537993732,
+        "x": 14,
         "y": 46.37
       },
       "controlPoints": [
@@ -162,7 +199,7 @@
       "kind": "atomic",
       "id": "line-mxp7z7ax-zn49rk",
       "endPoint": {
-        "x": 47.02,
+        "x": 48,
         "y": 128.5
       },
       "controlPoints": [
@@ -204,8 +241,8 @@
       "kind": "atomic",
       "id": "line-mxp9cpeu-cgrqkr",
       "endPoint": {
-        "x": 47.02,
-        "y": 125.88716356365343
+        "x": 46.81250221088721,
+        "y": 123.39725032722367
       },
       "controlPoints": [],
       "heading": {
@@ -241,8 +278,8 @@
       "kind": "atomic",
       "id": "line-mxp9f8ng-s3r3g4",
       "endPoint": {
-        "x": 47.02,
-        "y": 128.5
+        "x": 47.01998146679269,
+        "y": 126.84005475351228
       },
       "controlPoints": [],
       "heading": {
@@ -522,6 +559,10 @@
     }
   ],
   "sequence": [
+    {
+      "kind": "path",
+      "lineId": "line-mxs1dr37-7kpwbc"
+    },
     {
       "kind": "path",
       "lineId": "line-mxf8v56s-2zlelr"

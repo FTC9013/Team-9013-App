@@ -52,6 +52,15 @@ public class BiohuzzStarterBotLauncher
   public final int LAUNCHER_TARGET_VELOCITY = 1250; //2678 RPM
   public final int LAUNCHER_MIN_VELOCITY = 1200; //2571 RPM
   
+  public void startWindmill()
+  {
+    windmillServo.setPower(1);
+  }
+  
+  public void stopWindmill()
+  {
+    windmillServo.setPower(0);
+  }
   
   /*
    * Code to run ONCE when the driver hits INIT
@@ -105,6 +114,7 @@ public class BiohuzzStarterBotLauncher
   void shutdown()
   {
     launcher.setVelocity(0);
+    launcher.setPower(0);
     windmillServo.setPower(0);
   }
   
